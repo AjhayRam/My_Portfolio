@@ -57,11 +57,11 @@
     var W = 0, H = 0, parts = [], waves = [];
     var mouse = { x: -9999, y: -9999 };
     var progress = 0, visible = true, raf = 0;
-    var cold, hot;
+    var cold, hot, monoFont = 'ui-monospace, monospace';
     var keep = { x: 0, y: 0, w: 0, h: 0 };
     var inner = hero.querySelector('.hero-inner');
 
-    function readColors() { cold = hexToRgb(cssVar('--cold')); hot = hexToRgb(cssVar('--hot')); }
+    function readColors() { cold = hexToRgb(cssVar('--cold')); hot = hexToRgb(cssVar('--hot')); monoFont = cssVar('--f-mono') || monoFont; }
     function mix(a, b, t) { return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]; }
 
     function size() {
@@ -151,7 +151,7 @@
         var alpha = clamp(p.a * (1 - k * 0.75) + p.heat * 0.5, 0, 1);
         // Keep the headline and copy readable: fragments dim while they pass behind text
         if (x > keep.x - 20 && x < keep.x + keep.w && y > keep.y && y < keep.y + keep.h) alpha *= (0.18 + p.heat * 0.4);
-        ctx.font = (p.heat > 0.4 ? '500 ' : '300 ') + p.s.toFixed(1) + 'px "Martian Mono", ui-monospace, monospace';
+        ctx.font = (p.heat > 0.4 ? '500 ' : '300 ') + p.s.toFixed(1) + 'px ' + monoFont;
         ctx.fillStyle = 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + alpha + ')';
         ctx.fillText(p.t, x, y);
         if (p.heat > 0.35) hotOnes.push([x, y, p.heat]);
@@ -330,6 +330,64 @@
     }
     scrollTasks.push(explode);
     explode();
+  })();
+
+  /* ------------------------------------------------------------------ */
+  /* 4b. Inspector: spec sheet + line drawing for the active part        */
+  /* ------------------------------------------------------------------ */
+  var insp = document.querySelector('.inspector');
+  if (asm && insp) (function () {
+    var parts = Array.prototype.slice.call(asm.querySelectorAll('.part'));
+    var body = insp.querySelector('.insp-body');
+    var pnEl = insp.querySelector('.insp-pn');
+    var whenEl = insp.querySelector('.insp-when');
+    var titleEl = insp.querySelector('.insp-title');
+    var specEl = insp.querySelector('.insp-spec');
+    var drawings = insp.querySelectorAll('.drawing');
+    var current = null, pointerInside = false;
+
+    function activate(part) {
+      if (!part || part === current) return;
+      current = part;
+      var pn = part.getAttribute('data-pn');
+      parts.forEach(function (p) { p.classList.toggle('is-active', p === part); });
+      var h = part.querySelector('h3').cloneNode(true);
+      var badge = h.querySelector('.badge'); if (badge) badge.remove();
+      pnEl.textContent = pn;
+      whenEl.textContent = part.querySelector('.part-label .mono').textContent;
+      titleEl.textContent = h.textContent.trim();
+      var spec = part.querySelector('.part-spec');
+      specEl.innerHTML = spec ? spec.innerHTML : '';
+      body.classList.remove('swap'); void body.offsetWidth; body.classList.add('swap');
+      drawings.forEach(function (d) {
+        var on = d.getAttribute('data-d') === pn;
+        if (on) { d.classList.remove('on'); void d.getBoundingClientRect(); d.classList.add('on'); }
+        else d.classList.remove('on');
+      });
+    }
+
+    function byScroll() {
+      if (pointerInside || insp.offsetParent === null) return;
+      var r = asm.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > window.innerHeight) return;
+      var line = window.innerHeight * 0.42, best = null, bestD = Infinity;
+      parts.forEach(function (p) {
+        var pr = p.getBoundingClientRect();
+        var d = Math.abs(pr.top + pr.height / 2 - line);
+        if (d < bestD) { bestD = d; best = p; }
+      });
+      activate(best);
+    }
+
+    parts.forEach(function (p) {
+      p.addEventListener('pointerenter', function () { activate(p); });
+      p.addEventListener('focus', function () { activate(p); });
+      p.addEventListener('click', function () { activate(p); });
+    });
+    asm.addEventListener('pointerenter', function () { pointerInside = true; });
+    asm.addEventListener('pointerleave', function () { pointerInside = false; });
+    scrollTasks.push(byScroll);
+    activate(parts[0]);
   })();
 
   /* ------------------------------------------------------------------ */

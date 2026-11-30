@@ -27,7 +27,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Instrument+Sans:wght@400..600&family=Martian+Mono:wdth,wght@75..112.5,300..500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/site.css">
 
   <script type="application/ld+json">
@@ -464,56 +464,114 @@
           <p class="lede">Mechanical engineer first. I still think in parts, tolerances and assemblies. Here’s how this one was built.</p>
         </div>
 
+        <div class="assembly-grid">
         <ol class="assembly" data-explode>
-          <li class="part now" style="--w:170px">
+          <li class="part now" style="--w:170px" data-pn="P-06" tabindex="0">
             <span class="plate">P-06</span>
             <div class="part-label">
               <span class="mono">2025 – now</span>
               <h3>Senior AI Analyst · Axion</h3>
               <p>An AI engineering role: LLM agents, RAG systems and AI tools for enterprise manufacturing clients.</p>
+              <dl class="part-spec"><div><dt>Material</dt><dd>LLM agents · RAG · vector DBs · tool calling · evals · Python · Flask</dd></div><div><dt>Built</dt><dd>Failure-to-Part Resolver · Context Workspace</dd></div><div><dt>Output</dt><dd>10 min → &lt;30 s classification · 580+ SQL fields migrated</dd></div><div><dt>Rule</dt><dd>An agent is only as good as its evals.</dd></div></dl>
             </div>
           </li>
-          <li class="part now" style="--w:150px">
+          <li class="part now" style="--w:150px" data-pn="P-05" tabindex="0">
             <span class="plate">P-05</span>
             <div class="part-label">
               <span class="mono">Now</span>
               <!-- TODO(Ajhay): one line on what the Altapulse role involves -->
               <h3>Technical Director · Altapulse</h3>
+              <dl class="part-spec"><div><dt>Role</dt><dd>Technical Director</dd></div><div><dt>Status</dt><dd>Current</dd></div><div><dt>Details</dt><dd>On request</dd></div></dl>
             </div>
           </li>
-          <li class="part" style="--w:150px">
+          <li class="part" style="--w:150px" data-pn="P-04" tabindex="0">
             <span class="plate">P-04</span>
             <div class="part-label">
               <span class="mono">2024 – 2025</span>
               <h3>Data Analyst · JSW Steel</h3>
               <p>Chose a stable job and digitised logistics at the Vijayanagar plant. Learned how messy real operational data is.</p>
+              <dl class="part-spec"><div><dt>Material</dt><dd>Python · SQL · Amazon Redshift · Power BI</dd></div><div><dt>Load tested</dt><dd>1M+ records · 4+ logistics tools</dd></div><div><dt>Output</dt><dd>−2 hrs turnaround · 20+ dashboards · 25+ reports</dd></div><div><dt>Lesson</dt><dd>Real operational data is messy.</dd></div></dl>
             </div>
           </li>
-          <li class="part" style="--w:120px">
+          <li class="part" style="--w:120px" data-pn="P-03" tabindex="0">
             <span class="plate">P-03</span>
             <div class="part-label">
               <span class="mono">2022 – 2023</span>
               <h3>Internships · Buddi.AI, Kaar Technologies</h3>
               <p>Healthcare dashboards, then a full-stack forecasting app.</p>
+              <dl class="part-spec"><div><dt>Material</dt><dd>Power BI · Angular · Flask · MongoDB · SARIMAX</dd></div><div><dt>Output</dt><dd>5+ healthcare dashboards · forecasting app on 3,000+ transactions</dd></div><div><dt>Why it matters</dt><dd>Pulled me toward data.</dd></div></dl>
             </div>
           </li>
-          <li class="part star" style="--w:140px">
+          <li class="part star" style="--w:140px" data-pn="P-02" tabindex="0">
             <span class="plate">P-02</span>
             <div class="part-label">
               <span class="mono">2021</span>
               <h3>Founder · Teciax <span class="badge">Best Idea of the Year 2022</span></h3>
               <p>A drone-tech startup in college. Led 12 people across design, firmware, software and electrical to a complete commercial security drone design. It stopped at funding. Lesson: validate who will buy it before you build it.</p>
+              <dl class="part-spec"><div><dt>Material</dt><dd>Design · firmware · software · electrical</dd></div><div><dt>Team</dt><dd>12 people, led as founder</dd></div><div><dt>Output</dt><dd>Complete commercial security-drone design · Best Idea of the Year 2022</dd></div><div><dt>Lesson</dt><dd>Validate who will buy it before you build it.</dd></div></dl>
             </div>
           </li>
-          <li class="part" style="--w:170px">
+          <li class="part" style="--w:170px" data-pn="P-01" tabindex="0">
             <span class="plate">P-01</span>
             <div class="part-label">
               <span class="mono">2020 – 2024 · base</span>
               <h3>B.E. Mechanical Engineering · CIT</h3>
               <p>GPA 9.11/10. Taught myself aerodynamics, and fell into building.</p>
+              <dl class="part-spec"><div><dt>Material</dt><dd>Mechanical engineering · self-taught aerodynamics</dd></div><div><dt>Grade</dt><dd>GPA 9.11/10</dd></div><div><dt>Lesson</dt><dd>Taught myself, then fell into building.</dd></div></dl>
             </div>
           </li>
         </ol>
+          <aside class="inspector" aria-label="Part inspector">
+            <div class="insp-head"><span class="label"><span class="n">●</span> Inspector</span><span class="label insp-pn">P-06</span></div>
+            <div class="insp-draw">
+<svg class="drawing" data-d="P-06" viewBox="0 0 400 240" aria-hidden="true"><g class="nodes">
+  <line class="ln" pathLength="1" x1="200" y1="120" x2="80" y2="60"/><line class="ln" pathLength="1" x1="200" y1="120" x2="80" y2="180"/>
+  <line class="ln" pathLength="1" x1="200" y1="120" x2="320" y2="60"/><line class="ln" pathLength="1" x1="200" y1="120" x2="320" y2="180"/>
+  <line class="ln" pathLength="1" x1="200" y1="120" x2="200" y2="26"/>
+  <circle class="hl pulse" pathLength="1" cx="200" cy="120" r="20"/>
+  <circle class="ln" pathLength="1" cx="80" cy="60" r="11"/><circle class="ln" pathLength="1" cx="80" cy="180" r="11"/>
+  <circle class="ln" pathLength="1" cx="320" cy="60" r="11"/><circle class="ln" pathLength="1" cx="320" cy="180" r="11"/><circle class="ln" pathLength="1" cx="200" cy="26" r="9"/>
+  <text x="200" y="124">AGENT</text><text x="80" y="88">LLM</text><text x="80" y="208">RAG</text><text x="320" y="88">TOOLS</text><text x="320" y="208">EVALS</text>
+</g></svg>
+<svg class="drawing" data-d="P-05" viewBox="0 0 400 240" aria-hidden="true"><rect class="hl" pathLength="1" x="100" y="28" width="200" height="44" rx="8"/>
+  <line class="ln" pathLength="1" x1="200" y1="72" x2="200" y2="100"/><line class="ln" pathLength="1" x1="100" y1="100" x2="300" y2="100"/>
+  <line class="ln" pathLength="1" x1="100" y1="100" x2="100" y2="124"/><line class="ln" pathLength="1" x1="200" y1="100" x2="200" y2="124"/><line class="ln" pathLength="1" x1="300" y1="100" x2="300" y2="124"/>
+  <rect class="ln" pathLength="1" x="55" y="124" width="90" height="40" rx="8"/><rect class="ln" pathLength="1" x="155" y="124" width="90" height="40" rx="8"/><rect class="ln" pathLength="1" x="255" y="124" width="90" height="40" rx="8"/>
+  <text x="200" y="54">TECHNICAL DIRECTOR</text><text x="200" y="198">ALTAPULSE</text></svg>
+<svg class="drawing" data-d="P-04" viewBox="0 0 400 240" aria-hidden="true"><line class="ln" pathLength="1" x1="20" y1="180" x2="380" y2="180"/>
+  <rect class="ln" pathLength="1" x="176" y="70" width="10" height="110"/><rect class="ln" pathLength="1" x="262" y="70" width="10" height="110"/><line class="hl" pathLength="1" x1="170" y1="70" x2="278" y2="70"/>
+  <text x="224" y="60">GATE</text>
+  <g class="truck"><rect class="ln" pathLength="1" x="40" y="132" width="70" height="36" rx="3"/><rect class="ln" pathLength="1" x="110" y="144" width="26" height="24" rx="3"/><circle class="ln" pathLength="1" cx="62" cy="172" r="8"/><circle class="ln" pathLength="1" cx="120" cy="172" r="8"/></g>
+  <circle class="ln" pathLength="1" cx="340" cy="60" r="22"/><line class="hl" pathLength="1" x1="340" y1="60" x2="340" y2="46"/><line class="hl" pathLength="1" x1="340" y1="60" x2="352" y2="66"/>
+  <line class="hl" pathLength="1" x1="40" y1="212" x2="360" y2="212"/><text class="t-hot" x="200" y="232">−2 HRS TURNAROUND</text></svg>
+<svg class="drawing" data-d="P-03" viewBox="0 0 400 240" aria-hidden="true"><rect class="ln" pathLength="1" x="50" y="26" width="300" height="180" rx="10"/>
+  <line class="ln" pathLength="1" x1="70" y1="180" x2="330" y2="180"/>
+  <rect class="ln bar" pathLength="1" x="82" y="130" width="22" height="50"/><rect class="ln bar" pathLength="1" x="116" y="110" width="22" height="70"/><rect class="ln bar" pathLength="1" x="150" y="120" width="22" height="60"/><rect class="ln bar" pathLength="1" x="184" y="92" width="22" height="88"/>
+  <path class="hl dash" pathLength="1" d="M206 92 C 240 80, 260 70, 290 58 S 320 48, 330 44"/>
+  <text x="270" y="110">FORECAST</text></svg>
+<svg class="drawing" data-d="P-02" viewBox="0 0 400 240" aria-hidden="true"><g class="drone">
+  <line class="ln" pathLength="1" x1="200" y1="120" x2="115" y2="55"/><line class="ln" pathLength="1" x1="200" y1="120" x2="285" y2="55"/>
+  <line class="ln" pathLength="1" x1="200" y1="120" x2="115" y2="185"/><line class="ln" pathLength="1" x1="200" y1="120" x2="285" y2="185"/>
+  <rect class="hl" pathLength="1" x="176" y="98" width="48" height="44" rx="10"/>
+  <circle class="ln" pathLength="1" cx="115" cy="55" r="30"/><circle class="ln" pathLength="1" cx="285" cy="55" r="30"/><circle class="ln" pathLength="1" cx="115" cy="185" r="30"/><circle class="ln" pathLength="1" cx="285" cy="185" r="30"/>
+  <g class="rotor"><line class="hl" x1="91" y1="55" x2="139" y2="55"/></g><g class="rotor"><line class="hl" x1="261" y1="55" x2="309" y2="55"/></g>
+  <g class="rotor"><line class="hl" x1="91" y1="185" x2="139" y2="185"/></g><g class="rotor"><line class="hl" x1="261" y1="185" x2="309" y2="185"/></g>
+</g><text x="200" y="232">SECURITY DRONE · TECIAX</text></svg>
+<svg class="drawing" data-d="P-01" viewBox="0 0 400 240" aria-hidden="true"><path class="ln spin" pathLength="1" d="M210.0,112.0 L221.5,120.1 L220.2,128.0 L206.6,131.8 L204.1,138.0 L211.0,150.3 L206.3,156.9 L192.4,154.4 L187.4,158.9 L188.3,173.0 L181.2,176.9 L169.8,168.6 L163.4,170.5 L158.1,183.5 L150.0,184.0 L143.3,171.6 L136.6,170.5 L126.2,180.0 L118.8,176.9 L118.1,162.8 L112.6,158.9 L99.1,162.9 L93.7,156.9 L99.2,143.9 L95.9,138.0 L82.0,135.8 L79.8,128.0 L90.4,118.7 L90.0,112.0 L78.5,103.9 L79.8,96.0 L93.4,92.2 L95.9,86.0 L89.0,73.7 L93.7,67.1 L107.6,69.6 L112.6,65.1 L111.7,51.0 L118.8,47.1 L130.2,55.4 L136.6,53.5 L141.9,40.5 L150.0,40.0 L156.7,52.4 L163.4,53.5 L173.8,44.0 L181.2,47.1 L181.9,61.2 L187.4,65.1 L200.9,61.1 L206.3,67.1 L200.8,80.1 L204.1,86.0 L218.0,88.2 L220.2,96.0 L209.6,105.3 Z"/><circle class="ln" pathLength="1" cx="150" cy="112" r="22"/><circle class="hl" pathLength="1" cx="150" cy="112" r="6"/>
+  <line class="ln" pathLength="1" x1="78" y1="208" x2="222" y2="208"/><line class="ln" pathLength="1" x1="78" y1="200" x2="78" y2="216"/><line class="ln" pathLength="1" x1="222" y1="200" x2="222" y2="216"/>
+  <text x="150" y="230">Ø 144</text>
+  <path class="hl" pathLength="1" d="M258 112 C 280 82, 350 84, 386 112 C 350 124, 290 126, 258 112 Z"/>
+  <line class="ln dash" pathLength="1" x1="230" y1="96" x2="390" y2="96"/><line class="ln dash" pathLength="1" x1="230" y1="128" x2="390" y2="128"/>
+  <text x="322" y="150">AIRFOIL</text></svg>
+            </div>
+            <div class="insp-body">
+              <span class="mono insp-when">2025 – now</span>
+              <h3 class="insp-title">Senior AI Analyst · Axion</h3>
+              <dl class="insp-spec"></dl>
+            </div>
+            <div class="insp-foot label">Scroll, hover or tap a part</div>
+          </aside>
+        </div>
         <p style="margin-top:36px" class="reveal"><a class="btn" href="about.html">Read the full story →</a></p>
 
         <div class="bom-wrap">
@@ -538,10 +596,6 @@
               <li><div><strong>Oracle Agentic AI Certified Foundations Associate</strong><span>Oracle · <a href="https://catalog-education.oracle.com/pls/certview/sharebadge?id=AA71641025A5CA9A8B605B313B7BD2FC54553667B00A72B465FECA387B6B5A61" target="_blank" rel="noopener">Verify ↗</a></span></div><span class="mono">Sep 2026</span></li>
               <li><div><strong>Engineer AI Agents with Agent Development Kit (ADK)</strong><span>Google Cloud Skills Boost</span></div><span class="mono">Sep 2026</span></li>
               <li><div><strong>AWS Certified Cloud Practitioner</strong><span>Amazon Web Services</span></div></li>
-              <li><div><strong>DevOps on AWS</strong><span>AWS on Coursera</span></div></li>
-              <li><div><strong>Data Science Job Simulation</strong><span>BCG on Forage</span></div></li>
-              <li><div><strong>Advanced SQL</strong><span>upGrad</span></div></li>
-              <li><div><strong>Google Analytics</strong><span>Google</span></div></li>
             </ul>
           </div>
         </div>
