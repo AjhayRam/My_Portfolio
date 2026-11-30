@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Context Workspace · Ajhay Ram S</title>
+  <meta name="description" content="Case study: a stateful LLM platform that turns voice notes and client discussions into classified, structured workspaces. Classification cut from 10 minutes to under 30 seconds.">
+  <link rel="canonical" href="https://ajhayram.github.io/My_Portfolio/work/context-workspace.html">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Context Workspace · Ajhay Ram S">
+  <meta property="og:description" content="A stateful LLM platform: 10 minutes to under 30 seconds, and the harder problem of getting people to use it.">
+  <meta property="og:url" content="https://ajhayram.github.io/My_Portfolio/work/context-workspace.html">
+  <meta property="og:image" content="https://ajhayram.github.io/My_Portfolio/assets/img/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/img/favicon.png" type="image/png">
+
+  <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="../" aria-label="Ajhay Ram S, home">
+        <span class="brand-mark" aria-hidden="true">A</span>
+        <span>Ajhay Ram S</span>
+      </a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="../#work" aria-current="page">Work</a></li>
+        <li><a href="../#approach">How I build</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../#contact">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="icon-btn theme-toggle" type="button" aria-label="Switch colour theme">
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+        <button class="icon-btn menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="cs-hero">
+      <div class="wrap">
+        <a class="back" href="../#work">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+          All work
+        </a>
+        <span class="eyebrow">Case study · Conversational AI</span>
+        <h1 class="h1">Context <em>Workspace</em></h1>
+        <p class="lede">A stateful LLM platform that turns scattered voice notes and client discussions into structured workspaces. Making it fast was the easy part. Getting people to use it was the real work.</p>
+
+        <dl class="meta">
+          <div><dt>Users</dt><dd>Solutions and DataOps teams</dd></div>
+          <div><dt>My role</dt><dd>Built the LLM service and drove adoption</dd></div>
+          <div><dt>Stack</dt><dd>Python, Flask, REST, Railway, Google Cloud Storage</dd></div>
+          <div><dt>Headline</dt><dd>10 min → under 30 s</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <div class="wrap cs-layout">
+        <article class="prose">
+          <h2>The problem</h2>
+          <p>Client discussions lived everywhere: calls, chats, voice notes, people’s heads. When work passed from the Solutions team to DataOps, context was rebuilt by hand, and some of it was always lost on the way.</p>
+
+          <h2>What I built</h2>
+          <p>A stateful LLM platform. People drop in voice notes or discussions; speech-to-text turns audio into text, and the LLM service classifies and structures it into a workspace the next team can pick up without a meeting.</p>
+          <p>Under the hood it’s a Flask / REST LLM service deployed on Railway, with Google Cloud Storage for files. A few engineering choices did most of the work:</p>
+          <ul>
+            <li><strong>Parallel queues across concurrent users.</strong> Long-input classification went from <strong>10 minutes to under 30 seconds</strong>.</li>
+            <li><strong>Model fallback</strong>, so one provider having a bad moment doesn’t take the platform down.</li>
+            <li><strong>Sliding context windows and context summarisation</strong> to keep long conversations both affordable and accurate.</li>
+          </ul>
+
+          <div class="callout"><p>People expected the system to do everything. That gap was the real problem to solve.</p></div>
+
+          <h2>The harder part: adoption</h2>
+          <p>The first rollout didn’t land. Users expected the platform to handle everything on its own, and when it didn’t, they went back to old habits.</p>
+          <p>So I stopped building and started asking. I studied why people dropped off, met users one-on-one, reworked the workflow and how the tool was explained, then iterated with them.</p>
+          <!-- TODO(Ajhay): add adoption numbers if available, e.g. active users or workspaces created -->
+
+          <h2>A design call I’d make differently</h2>
+          <p>I proposed a multi-module architecture, and it was approved. Onboarding later showed that people wanted <strong>one simple module</strong>, not several. The design was sound on paper, but it added steps for exactly the users we were trying to win over.</p>
+          <p>The lesson: every design decision has side effects on the people using it. Now I test the onboarding path as seriously as the architecture.</p>
+
+          <a class="next-case" href="failure-to-part-resolver.html">
+            <div>
+              <span class="eyebrow">Next case study</span>
+              <div class="h2" style="margin-top:8px">Failure-to-Part Resolver</div>
+            </div>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </article>
+
+        <aside class="cs-aside">
+          <div class="panel">
+            <div class="panel-title">How it works</div>
+            <ol class="flow">
+              <li><span class="flow-title">Voice notes and discussions<span class="flow-note">uploaded to Google Cloud Storage</span></span></li>
+              <li><span class="flow-title">Speech-to-text</span></li>
+              <li><span class="flow-title">Parallel queue<span class="flow-note">handles concurrent users</span></span></li>
+              <li><span class="flow-title">LLM classification<span class="flow-note">model fallback · sliding context · summarisation</span></span></li>
+              <li class="out"><span class="flow-title">Structured workspace for the next team</span></li>
+            </ol>
+          </div>
+          <div class="panel">
+            <div class="metric">
+              <span class="metric-num">10 min → <em>&lt;30 s</em></span>
+              <span class="metric-label">long-input classification time</span>
+            </div>
+          </div>
+          <p class="note">Client, product and internal names are withheld. This write-up describes the approach, not proprietary details.</p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>© <span data-year>2026</span> Ajhay Ram S · Bengaluru, India</span>
+      <ul class="footer-links">
+        <li><a href="https://www.linkedin.com/in/ajhayramsivakumar" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/AjhayRam" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="mailto:ajhayram7@gmail.com">Email</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="../assets/js/site.js"></script>
+</body>
+</html>
