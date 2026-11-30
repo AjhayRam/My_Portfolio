@@ -3,34 +3,38 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Context Workspace · Ajhay Ram S</title>
-  <meta name="description" content="Case study: a stateful LLM platform built at Axion that turns voice notes and client discussions into structured workspaces. Classification cut from 10 minutes to under 30 seconds.">
+  <title>Context Workspace · Case study by Ajhay Ram Sivakumar</title>
+  <meta name="description" content="A stateful LLM platform by Ajhay Ram Sivakumar that turns voice notes into structured workspaces, cutting classification from 10 minutes to under 30 s.">
   <link rel="canonical" href="https://ajhayram.github.io/My_Portfolio/work/context-workspace.html">
 
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Context Workspace · Ajhay Ram S">
+  <meta property="og:title" content="Context Workspace · Case study by Ajhay Ram Sivakumar">
+  <meta property="og:site_name" content="Ajhay Ram Sivakumar">
   <meta property="og:description" content="A stateful LLM platform: 10 minutes to under 30 seconds, and the harder problem of getting people to use it.">
   <meta property="og:url" content="https://ajhayram.github.io/My_Portfolio/work/context-workspace.html">
   <meta property="og:image" content="https://ajhayram.github.io/My_Portfolio/assets/img/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
 
+  <link rel="icon" href="../assets/img/favicon.ico" sizes="any">
   <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="icon" href="../assets/img/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
   <meta name="theme-color" content="#0b0c0e">
 
-  <script>(function(d){d.classList.remove('no-js');d.classList.add('js');try{var t=localStorage.getItem('theme');if(t)d.setAttribute('data-theme',t);if(localStorage.getItem('thinking')==='1')d.classList.add('pre-thinking')}catch(e){}})(document.documentElement)</script>
+  <script>(function(d){d.classList.remove('no-js');d.classList.add('js');try{var t=localStorage.getItem('theme');if(t)d.setAttribute('data-theme',t)}catch(e){}})(document.documentElement)</script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Instrument+Sans:wght@400..600&family=Martian+Mono:wdth,wght@75..112.5,300..500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/css/site.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Context Workspace: case study", "author": {"@type": "Person", "name": "Ajhay Ram Sivakumar", "url": "https://ajhayram.github.io/My_Portfolio/"}, "image": "https://ajhayram.github.io/My_Portfolio/assets/img/og-image.png", "url": "https://ajhayram.github.io/My_Portfolio/work/context-workspace.html"}</script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="site-header">
     <div class="wrap nav">
-      <a class="brand" href="../" aria-label="Ajhay Ram S, home"><span class="brand-mark" aria-hidden="true"></span><span class="brand-name">Ajhay Ram S</span></a>
+      <a class="brand" href="../" aria-label="Ajhay Ram Sivakumar, home"><span class="brand-mark" aria-hidden="true"></span><span class="brand-name">Ajhay Ram Sivakumar</span></a>
       <nav aria-label="Main">
         <ul class="nav-links" id="nav-links">
           <li><a href="../#method">How I think</a></li>
@@ -39,7 +43,6 @@
           <li><a href="../about.html">About</a></li>
         </ul>
       </nav>
-      <button class="think-toggle" type="button" aria-pressed="false" title="Show the reasoning behind each section"><span class="sw" aria-hidden="true"></span><span class="tt-long">Show my thinking</span><span class="tt-short">Thinking</span></button>
       <button class="icon-btn theme-toggle" type="button" aria-label="Switch colour theme">
         <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
         <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
@@ -85,7 +88,6 @@
           <h2 data-trace="4"><span class="label"><span class="n">03</span> · Prove</span>The harder part: adoption</h2>
           <p>The first rollout didn’t land. Users expected the platform to handle everything on its own, and when it didn’t, they went back to old habits.</p>
           <p>So I stopped building and started asking. I studied why people dropped off, met users one-on-one, reworked the workflow and how the tool was explained, then iterated with them.</p>
-          <aside class="think"><strong>Why tell the part that didn’t work?</strong><span>Because it’s the part that matters most in real operations. A fast system nobody uses has a speed-up of zero.</span></aside>
           <!-- TODO(Ajhay): add adoption numbers if available, e.g. active users or workspaces created -->
 
           <h2 data-trace="5"><span class="label"><span class="n">04</span> · Review</span>A design call I’d make differently</h2>
@@ -118,23 +120,24 @@
 
   <footer class="site-footer">
     <div class="wrap">
-      <div class="foot-top">
-        <div>
-          <span class="label"><span class="n">EOF</span> · Thanks for scrolling this far</span>
-          <p class="foot-cta">Got a mess? <a class="hot-text" href="../#contact">Let’s resolve it →</a></p>
-        </div>
-        <nav class="foot-cols" aria-label="Footer">
-          <div><span class="label">Site</span><a href="../#method">How I think</a><a href="../#work">Work</a><a href="../#assembly">Path</a><a href="../about.html">About</a></div>
-          <div><span class="label">Elsewhere</span><a href="https://www.linkedin.com/in/ajhayramsivakumar" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://github.com/AjhayRam" target="_blank" rel="noopener">GitHub ↗</a></div>
-          <div><span class="label">Direct</span><button type="button" data-copy="ajhayram7@gmail.com">Copy email</button><span class="muted">Bengaluru, India</span></div>
+      <div class="foot">
+        <a class="foot-id" href="../" aria-label="Ajhay Ram Sivakumar, home">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span><b>Ajhay Ram Sivakumar</b><span class="muted">AI engineer · Bengaluru, India</span></span>
+        </a>
+        <nav class="foot-nav" aria-label="Footer">
+          <a href="../#method">How I think</a><a href="../#work">Work</a><a href="../#assembly">Path</a><a href="../about.html">About</a>
         </nav>
+        <div class="foot-social">
+          <a href="https://www.linkedin.com/in/ajhayramsivakumar" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a href="https://github.com/AjhayRam" target="_blank" rel="noopener">GitHub ↗</a>
+          <button type="button" data-copy="ajhayram7@gmail.com">Copy email</button>
+        </div>
       </div>
-      <div class="wordmark reveal" aria-hidden="true">Ajhay Ram S</div>
-      <div class="titleblock">
-        <div><span class="mono">Drawn by</span><b>Ajhay Ram S</b></div>
-        <div><span class="mono">Location</span><b>Bengaluru, IN</b></div>
-        <div><span class="mono">Sheet</span><b>Run 02</b></div>
-        <div><span class="mono">Rev</span><b>© <span data-year>2026</span></b></div>
+      <div class="foot-base">
+        <span>© <span data-year>2026</span> Ajhay Ram Sivakumar</span>
+        <span class="hide-sm">Designed and built by hand. No templates.</span>
+        <a href="#">Back to top ↑</a>
       </div>
     </div>
   </footer>

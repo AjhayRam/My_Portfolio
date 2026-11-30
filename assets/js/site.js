@@ -1,5 +1,5 @@
 // Shared behaviour for every page. No dependencies.
-// Theme toggle · "Show my thinking" · mobile menu · header state · reveal · copy email · year
+// Theme toggle · mobile menu · header state · reveal · copy email · year
 (function () {
   var root = document.documentElement;
   var body = document.body;
@@ -17,19 +17,6 @@
       store('theme', next);
       window.dispatchEvent(new CustomEvent('themechange'));
     });
-  }
-
-  // ---- Show my thinking ----
-  var thinkBtn = document.querySelector('.think-toggle');
-  function setThinking(on) {
-    body.classList.toggle('thinking', on);
-    if (thinkBtn) thinkBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
-    store('thinking', on ? '1' : '0');
-    window.dispatchEvent(new Event('resize'));
-  }
-  if (root.classList.contains('pre-thinking')) setThinking(true);
-  if (thinkBtn) {
-    thinkBtn.addEventListener('click', function () { setThinking(!body.classList.contains('thinking')); });
   }
 
   // ---- Mobile menu ----
