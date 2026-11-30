@@ -826,3 +826,9 @@ a.run:hover .run-head .h3 svg { transform: translate(3px, -3px); color: var(--ho
 .hero-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; border-top: 0; position: relative; }
 .hero-bar::before { content: ""; position: absolute; top: 0; left: var(--gutter); right: var(--gutter); height: 1px; background: var(--line); }
 .hero-bar > span { display: inline-flex; align-items: center; line-height: 1; }
+/* About header: photo sized to the screen, text centred beside it (no dead space above) */
+@media (min-width: 861px) {
+  .about-hero { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+  .about-hero .portrait { height: min(620px, 68vh); width: auto; aspect-ratio: 4 / 5; }
+}
+.cs-hero:has(.about-hero) { padding-top: clamp(104px, 11vw, 140px); }
