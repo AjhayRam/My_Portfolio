@@ -205,7 +205,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 .hero-inner { position: relative; z-index: 2; padding-bottom: clamp(28px, 5vw, 48px); }
 .hero .label { display: block; margin-bottom: 22px; }
-.hero h1 { font-size: clamp(58px, 11.5vw, 178px); max-width: 11ch; }
+.hero h1 { font-size: clamp(54px, min(10.5vw, 17.5vh), 168px); max-width: 11ch; }
 .hero-sub { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 32px; margin-top: clamp(28px, 4vw, 44px); }
 .hero-sub .lede { margin: 0; }
 

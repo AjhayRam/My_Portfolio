@@ -35,7 +35,7 @@
   else {
     var fontsReady = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
     fontsReady.then(function () { setTimeout(resolveTitle, 120); });
-    setTimeout(resolveTitle, 2000); // never leave it unresolved if fonts are slow
+    setTimeout(resolveTitle, 700); // start within 0.7s even if fonts are still loading
   }
 
   /* ------------------------------------------------------------------ */
