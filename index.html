@@ -152,7 +152,7 @@
             <div class="pick-row">
               <button class="pick-btn" type="button" data-pick="mfg"><b>Manufacturing</b><i>Shipped · Axion</i></button>
               <button class="pick-btn" type="button" data-pick="log"><b>Logistics</b><i>Shipped · JSW Steel</i></button>
-              <button class="pick-btn" type="button" data-pick="hc"><b>Healthcare</b><i>Next · exploring</i></button>
+              <button class="pick-btn" type="button" data-pick="hc"><b>Healthcare</b><i>Building · Ollivra</i></button>
             </div>
           </div>
         </div>
@@ -178,7 +178,7 @@
                 <div class="tabs" role="tablist" aria-label="Choose a problem">
                   <button class="tab" role="tab" aria-selected="true" data-domain="mfg">Manufacturing</button>
                   <button class="tab" role="tab" aria-selected="false" data-domain="log">Logistics</button>
-                  <button class="tab" role="tab" aria-selected="false" data-domain="hc">Healthcare<small>next</small></button>
+                  <button class="tab" role="tab" aria-selected="false" data-domain="hc">Healthcare<small>Ollivra</small></button>
                 </div>
               </div>
             </div>
@@ -313,60 +313,60 @@
                   </div>
                 </div>
 
-                <!-- ========== HEALTHCARE (NEXT) ========== -->
+                <!-- ========== HEALTHCARE · OLLIVRA ========== -->
                 <div class="spec" data-domain="hc">
                   <div class="step" data-step="0">
                     <span class="label"><span class="n">01</span> · Define · the mess, as it arrives</span>
-                    <p class="raw"><q>Doctors finish their notes <mark style="--i:0">after hours</mark>. Records are <mark style="--i:1">half-filled</mark>. The same history is <mark style="--i:2">asked again at every visit</mark>.</q></p>
-                    <p class="step-cap">The problem space for my next company. I’m still in this step, on purpose.</p>
+                    <p class="raw"><q>Appa takes tablets from <mark style="--i:0">two different doctors</mark>. I live in <mark style="--i:1">another city</mark>. I only find out he <mark style="--i:2">missed a dose</mark> when he’s unwell.</q></p>
+                    <p class="step-cap">The problem behind Ollivra, the company I’m building.</p>
                   </div>
                   <div class="step" data-step="1">
                     <span class="label"><span class="n">02</span> · Question · rewrite until it’s testable</span>
                     <div class="reframe">
-                      <span class="from">“Use AI in the clinic.”</span>
-                      <span class="to">What can AI draft, so a clinician only has to review?</span>
+                      <span class="from">“Build a health app for parents.”</span>
+                      <span class="to">Did my parent take the right medicine today, even when I’m far away?</span>
                     </div>
-                    <p class="step-cap">Draft and review, not replace. That framing decides what’s safe to build.</p>
+                    <p class="step-cap">One question a son or daughter asks every day. Everything in the product answers it.</p>
                   </div>
                   <div class="step" data-step="2">
                     <span class="label"><span class="n">03</span> · Constrain · the real world’s rules</span>
                     <ul class="chips">
-                      <li style="--i:0;--dx:-50px;--dy:40px;--r:-6deg">A clinician signs off every record</li>
-                      <li style="--i:1;--dx:60px;--dy:-40px;--r:6deg">Patient data stays private</li>
-                      <li style="--i:2;--dx:-40px;--dy:-40px;--r:3deg">Fits the existing workflow, doesn’t replace it</li>
-                      <li style="--i:3;--dx:60px;--dy:40px;--r:-4deg">Wrong is worse than empty</li>
+                      <li style="--i:0;--dx:-50px;--dy:40px;--r:-6deg">Prescriptions are often handwritten</li>
+                      <li style="--i:1;--dx:60px;--dy:-40px;--r:6deg">Parents need a simple screen, later WhatsApp</li>
+                      <li style="--i:2;--dx:-40px;--dy:-40px;--r:3deg">English, Tamil and Malayalam</li>
+                      <li style="--i:3;--dx:60px;--dy:40px;--r:-4deg">Different doctors, same medicine</li>
                     </ul>
-                    <p class="step-cap">In healthcare, the constraints are the product.</p>
+                    <p class="step-cap">Starting in Tamil Nadu and Kerala. The product has to fit how families there actually live.</p>
                   </div>
                   <div class="step" data-step="3">
-                    <span class="label"><span class="n">04</span> · Build · a first sketch</span>
+                    <span class="label"><span class="n">04</span> · Build · Ollivra</span>
                     <div class="diagram">
-                      <div class="node" style="--i:0"><small>Input</small><b>Consultation</b></div><span class="wire" style="--i:0"></span>
-                      <div class="node ai" style="--i:1"><small>Speech-to-text</small><b>Transcript</b></div><span class="wire" style="--i:1"></span>
-                      <div class="node ai" style="--i:2"><small>LLM</small><b>Structured draft</b></div><span class="wire" style="--i:2"></span>
-                      <div class="node" style="--i:3"><small>Human</small><b>Clinician review</b></div><span class="wire" style="--i:3"></span>
-                      <div class="node out" style="--i:4"><small>Output</small><b>Complete record</b></div>
+                      <div class="node" style="--i:0"><small>Input</small><b>Prescription photo or PDF</b></div><span class="wire" style="--i:0"></span>
+                      <div class="node ai" style="--i:1"><small>AI</small><b>Reads it, incl. handwriting</b></div><span class="wire" style="--i:1"></span>
+                      <div class="node" style="--i:2"><small>Schedule</small><b>Daily medicine plan</b></div><span class="wire" style="--i:2"></span>
+                      <div class="node" style="--i:3"><small>Parent</small><b>Taken or Skip</b></div><span class="wire" style="--i:3"></span>
+                      <div class="node out" style="--i:4"><small>Child</small><b>Missed-dose alert</b></div>
                     </div>
-                    <div class="legend label"><span class="ai">AI drafts</span><span>Humans decide</span></div>
+                    <div class="legend label"><span class="ai">AI reads the prescription</span><span>Family stays in the loop</span></div>
                   </div>
                   <div class="step" data-step="4">
-                    <span class="label"><span class="n">05</span> · Prove · the evals I’d write first</span>
+                    <span class="label"><span class="n">05</span> · Prove · what it has to get right</span>
                     <ol class="evallog">
-                      <li class="hd"><span>$ plan evals · clinic-draft</span><span>not yet run</span></li>
-                      <li style="--i:0"><span class="todo">○</span><span>draft matches what was actually said</span><em>pending</em></li>
-                      <li style="--i:1"><span class="todo">○</span><span>uncertain field → left blank and flagged</span><em>pending</em></li>
-                      <li style="--i:2"><span class="todo">○</span><span>medication names never invented</span><em>pending</em></li>
-                      <li style="--i:3"><span class="todo">○</span><span>clinician edit time goes down, not up</span><em>pending</em></li>
+                      <li class="hd"><span>$ checks · ollivra</span><span>in progress</span></li>
+                      <li style="--i:0"><span class="todo">○</span><span>handwritten prescription → correct schedule</span><em>building</em></li>
+                      <li style="--i:1"><span class="todo">○</span><span>same medicine from two doctors → flagged</span><em>building</em></li>
+                      <li style="--i:2"><span class="todo">○</span><span>medicine that needs care with a condition → flagged</span><em>building</em></li>
+                      <li style="--i:3"><span class="todo">○</span><span>follow-up date → appointment reminder</span><em>building</em></li>
                     </ol>
-                    <p class="step-cap">Evals before code. If I can’t say how it would be judged, I don’t understand the problem yet.</p>
+                    <p class="step-cap">Safety first: duplicate medicines and risky combinations get flagged to the family.</p>
                   </div>
                   <div class="step" data-step="5">
-                    <span class="label"><span class="n">06</span> · Ship · not yet</span>
+                    <span class="label"><span class="n">06</span> · Ship · building now</span>
                     <div class="result">
-                      <span class="status next label">Next · exploring</span>
-                      <span class="big">Next.</span>
-                      <p>I’m building toward a healthcare AI startup: problem first, in the open. Want to follow along?</p>
-                      <a class="btn btn-sm" href="https://www.linkedin.com/in/ajhayramsivakumar" target="_blank" rel="noopener" style="width:fit-content">Follow on LinkedIn →</a>
+                      <span class="status label">Building · Tamil Nadu &amp; Kerala</span>
+                      <span class="big">Ollivra.</span>
+                      <p>Bringing life closer. An app that helps adult children make sure their parents take the right medicines on time, even when they live far away.</p>
+                      <a class="btn btn-sm" href="https://www.linkedin.com/in/ajhayramsivakumar" target="_blank" rel="noopener" style="width:fit-content">Follow the build →</a>
                     </div>
                   </div>
                 </div>
