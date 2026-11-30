@@ -335,23 +335,54 @@
   /* ------------------------------------------------------------------ */
   /* 5. Send me your mess                                                */
   /* ------------------------------------------------------------------ */
+  // Three ways to send, because many visitors have no desktop mail app set up:
+  // Gmail compose in a new tab, the system mail app (mailto), or copy the text.
   var form = document.getElementById('mess-form');
   if (form) {
+    var EMAIL = 'ajhayram7@gmail.com';
+    var SUBJECT = 'A messy workflow';
     var ta = form.querySelector('textarea');
     var box = form.querySelector('.mess-box');
     var status = form.querySelector('.mess-status');
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var v = ta.value.trim();
-      if (!v) { status.textContent = 'Write a sentence or two first. Messy is fine.'; ta.focus(); return; }
-      box.classList.add('heating');
-      status.textContent = 'Resolving… opening your email app';
-      setTimeout(function () {
-        window.location.href = 'mailto:ajhayram7@gmail.com?subject=' + encodeURIComponent('A messy workflow') +
-          '&body=' + encodeURIComponent(v + '\n\n(sent from your portfolio)');
-        status.textContent = 'Your email app should open with this message. If it didn’t, email ajhayram7@gmail.com.';
-        setTimeout(function () { box.classList.remove('heating'); }, 1600);
-      }, reduce ? 0 : 950);
+    var gmail = form.querySelector('[data-send="gmail"]');
+    var app = form.querySelector('[data-send="app"]');
+    var copy = form.querySelector('[data-send="copy"]');
+
+    function body() { return ta.value.trim() + '\n\n(sent from your portfolio)'; }
+    function refresh() {
+      var b = encodeURIComponent(body());
+      var su = encodeURIComponent(SUBJECT);
+      gmail.href = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + EMAIL + '&su=' + su + '&body=' + b;
+      app.href = 'mailto:' + EMAIL + '?subject=' + su + '&body=' + b;
+    }
+    function heat(msg) {
+      status.textContent = msg;
+      box.classList.remove('heating'); void box.offsetWidth; box.classList.add('heating');
+      setTimeout(function () { box.classList.remove('heating'); }, 1800);
+    }
+    function needText(e) {
+      if (ta.value.trim()) return false;
+      if (e) e.preventDefault();
+      status.textContent = 'Write a sentence or two first. Messy is fine.';
+      ta.focus();
+      return true;
+    }
+
+    ta.addEventListener('input', refresh);
+    refresh();
+    gmail.addEventListener('click', function (e) { if (!needText(e)) { refresh(); heat('Opening Gmail in a new tab…'); } });
+    app.addEventListener('click', function (e) {
+      if (needText(e)) return;
+      refresh();
+      heat('Opening your email app… nothing happened? Use Gmail or copy the message.');
     });
+    copy.addEventListener('click', function () {
+      if (needText()) return;
+      var text = 'To: ' + EMAIL + '\nSubject: ' + SUBJECT + '\n\n' + body();
+      var ok = function () { heat('Copied. Paste it into any email to ' + EMAIL); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok, function () { status.textContent = 'Copy failed. Email ' + EMAIL + ' directly.'; });
+      else status.textContent = 'Copy not supported here. Email ' + EMAIL + ' directly.';
+    });
+    form.addEventListener('submit', function (e) { e.preventDefault(); if (!needText()) gmail.click(); });
   }
 })();
