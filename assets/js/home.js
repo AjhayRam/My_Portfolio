@@ -72,7 +72,7 @@
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       if (inner) {
         var ir = inner.getBoundingClientRect();
-        keep = { x: ir.left - r.left, y: ir.top - r.top + 30, w: ir.width, h: ir.height };
+        keep = { x: ir.left - r.left, y: ir.top - r.top - 16, w: ir.width, h: ir.height + 16 };
       }
       if (changed || !parts.length) build();
     }
@@ -119,7 +119,10 @@
         var h = Math.max(wv.heat, k);
         var c = mix(cold, hot, h);
         var x0 = wv.x + (cx - 70 - wv.x) * k * 0.85, y0 = wv.y + (cy - wv.y) * k * 0.9;
-        ctx.fillStyle = 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + (0.35 * (1 - k * 0.5) + wv.heat * 0.4) + ')';
+        var wa = 0.35 * (1 - k * 0.5) + wv.heat * 0.4;
+        var wcx = x0 + 70;
+        if (wcx > keep.x - 80 && wcx < keep.x + keep.w && y0 > keep.y - 20 && y0 < keep.y + keep.h) wa *= 0.15;
+        ctx.fillStyle = 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + wa + ')';
         for (var i = 0; i < wv.bars.length; i++) {
           var amp = wv.bars[i] * (0.6 + 0.4 * Math.sin(t / 420 + i * 0.7 + wv.phase)) * (1 - k * 0.7);
           var bh = 4 + amp * 26;
